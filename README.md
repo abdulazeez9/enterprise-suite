@@ -1,6 +1,6 @@
-# Dashboard Management App
+# Enterprise-suite
 
-A modern, feature-rich dashboard application built with Next.js, Firebase, and Chakra UI. This application provides a comprehensive management interface with real-time communication, calendar functionality, and user authentication.
+A modern, feature-rich enterpise application built with Next.js, Firebase, and Chakra UI. This application provides a comprehensive management interface with real-time communication, calendar functionality, and user authentication.
 
 ## ✨ Features
 
@@ -47,34 +47,20 @@ A modern, feature-rich dashboard application built with Next.js, Firebase, and C
 - Firebase project with authentication and Firestore enabled
 - Agora.io account for video calling features
 
-### Installation
-
-1. Clone the repository:
-```bash
-git clone <your-repository-url>
-cd dashboard-management-app
-```
-
-2. Install dependencies:
-```bash
-npm install
-# or
-yarn install
-```
 
 3. Set up environment variables:
 Create a `.env.local` file in the root directory:
 ```env
 # Firebase Configuration
-NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
-NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+NEXT_PUBLIC_FIREBASE_API_KEY=api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=auth_domain
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=storage_bucket
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=messaging_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=app_id
 
 # Agora Configuration
-NEXT_PUBLIC_AGORA_APP_ID=your_agora_app_id
+NEXT_PUBLIC_AGORA_APP_ID=agora_app_id
 ```
 
 4. Run the development server:
@@ -171,26 +157,6 @@ Built-in charting capabilities with Recharts including:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📝 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🆘 Support
-
-If you encounter any issues or have questions:
-- Check the [Issues](https://github.com/your-username/dashboard-management-app/issues) page
-- Create a new issue with detailed information
-- Contact the development team
-
-## 🔮 Roadmap
-
-- [ ] Mobile app version
-- [ ] Advanced analytics dashboard
-- [ ] Integration with third-party services
-- [ ] Advanced user roles and permissions
-- [ ] API documentation
-- [ ] Unit and integration tests
-
----
 
 Built with ❤️ using Next.js and Firebase
