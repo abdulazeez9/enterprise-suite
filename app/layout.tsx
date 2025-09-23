@@ -15,6 +15,11 @@ export const metadata: Metadata = {
   keywords:
     'business platform, e-commerce, analytics, dashboard, chat, kanban, calendar',
   authors: [{ name: 'Abdulazeez Muritador' }],
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export default function RootLayout({
