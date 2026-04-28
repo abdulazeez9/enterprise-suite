@@ -1,162 +1,213 @@
-# Enterprise-suite
+# 🏢 Enterprise Suite
 
-A modern, feature-rich enterpise application built with Next.js, Firebase, and Chakra UI. This application provides a comprehensive management interface with real-time communication, calendar functionality, and user authentication.
+A modern, feature-rich enterprise application built with **Next.js 15**, **Firebase**, and **Chakra UI**. Designed as a comprehensive internal management platform with real-time communication, interactive scheduling, rich document editing, and role-based user authentication — all in a clean, responsive interface.
+
+---
 
 ## ✨ Features
 
-- **User Authentication**: Secure sign-in and sign-up with Firebase Auth
-- **Real-time Chat**: Built-in messaging system powered by Firebase
-- **Interactive Calendar**: Full calendar functionality with event management
-- **Video Calling**: Integrated video communication using Agora SDK
-- **Rich Text Editor**: Advanced text editing capabilities with React Quill
-- **Data Visualization**: Interactive charts and graphs with Recharts
-- **File Upload**: Drag-and-drop file upload functionality
-- **Responsive Design**: Mobile-first design with Chakra UI and Tailwind CSS
-- **Theme Support**: Light/dark mode with Next Themes
-- **TypeScript**: Full type safety throughout the application
+### 🔐 Authentication & User Management
+- Email/password authentication via Firebase Auth
+- Protected routes with session persistence
+- User profile management
+- Role-based access control
 
-## 🛠️ Tech Stack
+### 💬 Real-Time Communication
+- Live messaging powered by **Firebase Firestore**
+- Voice and video calling via **Agora RTC SDK**
+- File sharing with **React Dropzone**
+- Real-time presence indicators
 
-### Frontend
-- **Framework**: Next.js 15.2.2
-- **Language**: TypeScript
-- **UI Library**: Chakra UI 2
-- **Styling**: Tailwind CSS 4
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
+### 📅 Calendar & Scheduling
+- Interactive calendar with **FullCalendar** (day, week, month views)
+- Create, update, and delete events
+- Drag-and-drop event rescheduling
+- Time grid support for precise scheduling
 
-### Backend & Services
-- **Authentication**: Firebase Auth
-- **Database**: Firebase Firestore
-- **Real-time Communication**: Firebase + Agora RTC SDK
+### 📝 Document & Content Editing
+- Rich text editor powered by **React Quill**
+- Quill Delta format for structured document storage
+- Support for formatted text, lists, and embedded content
 
-### Key Libraries
-- **Calendar**: FullCalendar
-- **Charts**: Recharts
-- **Rich Text Editor**: React Quill
-- **File Upload**: React Dropzone
-- **Date Handling**: Day.js
-- **Form Components**: React Select, React DatePicker
+### 📊 Analytics & Dashboards
+- Data visualizations built with **Recharts**
+- Key business metrics at a glance
+- Trend charts and performance summaries
+
+### 🎨 UI & Experience
+- Dark/light mode toggle via **next-themes**
+- Smooth animations with **Framer Motion**
+- Fully responsive layout with **Chakra UI** + **Tailwind CSS v4**
+- Custom date pickers with **React Datepicker** and **Day.js**
+
+---
+
+## 🧰 Tech Stack
+
+| Category | Technology |
+|----------|-----------|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript 5 |
+| Backend & DB | Firebase (Firestore, Auth, Storage) |
+| UI Library | Chakra UI v2 + Tailwind CSS v4 |
+| Real-Time Video | Agora RTC SDK NG |
+| Calendar | FullCalendar v6 |
+| Rich Text | React Quill New + Quill Delta |
+| Charts | Recharts |
+| Animations | Framer Motion |
+| Date Handling | Day.js, React Datepicker |
+| File Uploads | React Dropzone |
+| Icons | Lucide React |
+| Theming | next-themes |
+
+---
+
+## 📁 Project Structure
+
+```
+enterprise-suite/
+├── app/                     # Next.js App Router
+│   ├── (auth)/              # Auth routes (login, register)
+│   ├── (dashboard)/         # Protected dashboard routes
+│   │   ├── calendar/        # Calendar & scheduling
+│   │   ├── chat/            # Real-time messaging
+│   │   ├── documents/       # Rich text document editor
+│   │   ├── analytics/       # Charts & reporting
+│   │   └── settings/        # User & app settings
+│   ├── layout.tsx           # Root layout with providers
+│   └── page.tsx             # Landing / redirect page
+│
+├── components/              # Reusable UI components
+│   ├── calendar/
+│   ├── chat/
+│   ├── editor/
+│   └── ui/
+│
+├── lib/                     # Utilities & config
+│   ├── firebase.ts          # Firebase initialization
+│   ├── agora.ts             # Agora RTC config
+│   └── utils.ts
+│
+├── hooks/                   # Custom React hooks
+├── context/                 # React context providers
+├── types/                   # TypeScript type definitions
+└── public/                  # Static assets
+```
+
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ 
-- npm or yarn
-- Firebase project with authentication and Firestore enabled
-- Agora.io account for video calling features
+- Node.js v18+
+- A Firebase project ([create one here](https://console.firebase.google.com))
+- An Agora account for video/voice ([sign up here](https://www.agora.io))
 
+### 1. Clone the Repository
 
-3. Set up environment variables:
-Create a `.env.local` file in the root directory:
-```env
-# Firebase Configuration
-NEXT_PUBLIC_FIREBASE_API_KEY=api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=auth_domain
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=project_id
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=storage_bucket
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=messaging_sender_id
-NEXT_PUBLIC_FIREBASE_APP_ID=app_id
-
-# Agora Configuration
-NEXT_PUBLIC_AGORA_APP_ID=agora_app_id
+```bash
+git clone https://github.com/your-username/enterprise-suite.git
+cd enterprise-suite
 ```
 
-4. Run the development server:
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```env
+# Firebase
+NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+
+# Agora (Real-Time Video/Voice)
+NEXT_PUBLIC_AGORA_APP_ID=your_agora_app_id
+```
+
+### 4. Set Up Firebase
+
+In your Firebase console, enable the following:
+
+- **Authentication** → Email/Password provider
+- **Firestore Database** → Start in test mode (configure rules before production)
+- **Storage** → For file uploads
+
+### 5. Run the Development Server
+
 ```bash
 npm run dev
-# or
-yarn dev
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 📁 Project Structure
-
-```
-dashboard-management-app/
-├── components/          # Reusable UI components
-├── pages/              # Next.js pages and API routes
-├── lib/                # Utility functions and configurations
-├── hooks/              # Custom React hooks
-├── types/              # TypeScript type definitions
-├── styles/             # Global styles and Tailwind config
-├── public/             # Static assets
-└── firebase/           # Firebase configuration and services
-```
+---
 
 ## 🔧 Available Scripts
 
-- `npm run dev` - Start the development server
-- `npm run build` - Build the application for production
-- `npm start` - Start the production server
-- `npm run lint` - Run ESLint for code quality checks
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint checks |
 
-## 🔥 Firebase Setup
+---
 
-1. Create a new Firebase project at [Firebase Console](https://console.firebase.google.com)
-2. Enable Authentication with your preferred sign-in methods
-3. Create a Firestore database
-4. Copy your Firebase configuration to the environment variables
+## 🔒 Firebase Security Rules
 
-### Required Firebase Services
-- **Authentication**: For user sign-in/sign-up
-- **Firestore Database**: For storing application data
-- **Storage** (optional): For file uploads
+Before deploying to production, update your Firestore security rules. Example:
 
-## 📱 Features Overview
+```js
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /messages/{messageId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+```
 
-### Authentication System
-- User registration and login
-- Protected routes and authentication guards
-- Profile management
+---
 
-### Dashboard Interface
-- Clean, intuitive design
-- Responsive layout for all device sizes
-- Dark/light theme support
+## 📦 Deployment
 
-### Calendar Management
-- Create, edit, and delete events
-- Different calendar views (month, week, day)
-- Event scheduling and reminders
+This app is optimized for deployment on **Vercel**:
 
-### Real-time Chat
-- Instant messaging between users
-- Message history and persistence
-- Online status indicators
+```bash
+# Install Vercel CLI
+npm i -g vercel
 
-### Video Communication
-- One-on-one video calls
-- Screen sharing capabilities
-- Audio/video controls
+# Deploy
+vercel
+```
 
-## 🎨 Customization
+Add your `.env.local` variables in the Vercel dashboard under **Project → Settings → Environment Variables**.
 
-The application uses Chakra UI for theming. You can customize:
-- Color schemes in the theme configuration
-- Component styles and variants
-- Responsive breakpoints
-- Animation settings with Framer Motion
+---
 
-## 📊 Data Visualization
+---
 
-Built-in charting capabilities with Recharts including:
-- Line charts
-- Bar charts  
-- Pie charts
-- Area charts
-- Custom chart configurations
+## 👤 Author
 
-## 🤝 Contributing
+**Abdulazeez Muritador**  
+📧 [muritador5050@gmail.com](mailto:muritador5050@gmail.com)
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+---
 
+## 📄 License
 
-
-Built with ❤️ using Next.js and Firebase
+This project is private and proprietary. All rights reserved.
